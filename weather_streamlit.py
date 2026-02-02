@@ -21,18 +21,18 @@ def main():
     st.title("Weather App")
 
     city_name = st.text_input("Choose a city:")
-    measurement_mode = st.text_input("Choose measurement:")
+    measurement_choice = st.text_input("Choose measurement:")
 
     if st.button("Find out weather"):
-        response, units = get_weather(city_name, measurement_mode)
+        response, units = get_weather(city_name, measurement_choice)
 
         if response.status_code == 200:
             data = response.json()
 
-            col1, col2, col3 = st.columns(3)
-            col1.metric("Temperature", f"{data['main']['temp']} {units['temp']}")
-            col2.metric("Wind", f"{data['wind']['speed']} {units['wind']}")
-            col3.metric("Humidity", f"{data['main']['humidity']} %")
+            column_1, column_2, column_3 = st.columns(3)
+            column_1.metric("Temperature", f"{data['main']['temp']} {units['temp']}")
+            column_2.metric("Wind", f"{data['wind']['speed']} {units['wind']}")
+            column_3.metric("Humidity", f"{data['main']['humidity']} %")
 
             st.write(f"Description: {data['weather'][0]['description']}")
         
